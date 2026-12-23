@@ -1,12 +1,12 @@
 const root = self.registration.scope
 const prefix = 'fintrack-v2:' + root + ':'
-const cacheName = prefix + 'ef02eff454481b'
+const cacheName = prefix + '126e4e9821d432'
 const files = ['index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon.svg']
 self.addEventListener('install', (event) =>
   event.waitUntil(
     caches
       .open(cacheName)
-      .then((cache) => cache.addAll(files))
+      .then((cache) => cache.addAll(files.map((file) => new Request(new URL(file, root), { cache: 'reload' }))))
       .then(() => self.skipWaiting()),
   ),
 )
