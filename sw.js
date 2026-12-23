@@ -1,6 +1,6 @@
 const root = self.registration.scope
 const prefix = 'fintrack-v2:' + root + ':'
-const cacheName = prefix + '76c814651fbc57'
+const cacheName = prefix + '86cc9c9b7e7ad0'
 const files = ['index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon.svg']
 self.addEventListener('install', (event) =>
   event.waitUntil(
