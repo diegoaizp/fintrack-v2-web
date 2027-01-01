@@ -1,6 +1,6 @@
 const root = self.registration.scope
 const prefix = 'fintrack-v2:' + root + ':'
-const cacheName = prefix + 'ea529d97c97714'
+const cacheName = prefix + 'f6e5ed4c7db132'
 const files = ['index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon.svg']
 self.addEventListener('install', (event) =>
   event.waitUntil(
@@ -23,7 +23,8 @@ self.addEventListener('activate', (event) =>
 self.addEventListener('fetch', (event) => {
   const r = event.request
   if (r.method !== 'GET' || !r.url.startsWith(root)) return
-  const path = r.url.slice(root.length).split('?')[0] || 'index.html'
+  // Los accesos directos (#registro, #patrimonio…) comparten el mismo HTML.
+  const path = r.url.slice(root.length).split(/[?#]/, 1)[0] || 'index.html'
   if (!files.includes(path)) return
   event.respondWith(
     caches.open(cacheName).then(async (cache) => {
