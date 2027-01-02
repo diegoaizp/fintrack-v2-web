@@ -1,13 +1,13 @@
 {
-  "name": "FinTrack 2.1.1",
+  "name": "FinTrack 2.2.0",
   "short_name": "FinTrack",
   "description": "Registros rápidos y patrimonio personal",
   "lang": "es",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "theme_color": "#f3f2ef",
-  "background_color": "#f3f2ef",
+  "theme_color": "#e9e9e8",
+  "background_color": "#e9e9e8",
   "icons": [
     {
       "src": "./icon-192.png?v=b514ba29ba",
